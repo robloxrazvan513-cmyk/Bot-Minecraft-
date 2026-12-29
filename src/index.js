@@ -195,6 +195,13 @@ discord.on("interactionCreate", async (interaction) => {
     });
   }
 
+  if (process.env.DISCORD_CHANNEL_ID && interaction.channelId !== process.env.DISCORD_CHANNEL_ID) {
+    return interaction.reply({
+      content: "Folosește comenzile botului în canalul Discord configurat.",
+      ephemeral: true
+    });
+  }
+
   const action = interaction.options.getSubcommand();
 
   if (action === "on") {
