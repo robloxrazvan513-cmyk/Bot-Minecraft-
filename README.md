@@ -1,30 +1,43 @@
-# Bot-Minecraft — Discord + Minecraft Java
+# HunterNetworkBot — Discord + Minecraft Java
 
-Bot Minecraft Java controlat prin Discord, cu reconectare automată.
+Bot Minecraft Java controlat din Discord, cu reconectare automată.
 
-## Funcții
-- /bot on — încearcă să conecteze contul Minecraft.
-- /bot off — oprește botul și reconectarea.
-- /bot status — arată starea conexiunii.
-- /bot restart — repornește conexiunea.
-- Doar ID-ul Discord setat în DISCORD_ADMIN_ID poate folosi comenzile.
-- Detectarea automată a protocolului serverului prin Mineflayer.
+## Comenzi Discord
+- `/bot on` — pornește conectarea la serverul Minecraft.
+- `/bot off` — oprește botul.
+- `/bot status` — arată starea conexiunii.
+- `/bot restart` — repornește conexiunea.
 
-## Configurare
-1. Instalează Node.js 22 sau mai nou.
-2. Descarcă repository-ul și rulează npm install.
-3. Copiază .env.example în .env.
-4. Completează tokenul botului Discord, Application ID, ID-ul serverului Discord și ID-ul tău Discord.
-5. Completează IP-ul, portul și numele contului Minecraft.
-6. Rulează npm start.
+Comenzile sunt permise doar contului setat în `DISCORD_ADMIN_ID`. Dacă este setat `DISCORD_CHANNEL_ID`, comenzile funcționează numai în acel canal.
 
-## Autentificare Minecraft
-- MC_AUTH=offline funcționează numai dacă serverul acceptă jucători offline/cracked.
-- Pentru un server online-mode, setează MC_AUTH=microsoft și urmează autentificarea Microsoft afișată în logurile găzduirii. Ai nevoie de un cont Minecraft Java valid.
-- Nu trimite nimănui tokenul Discord, datele Microsoft sau fișierul .env.
+## Setări necesare
+Setează aceste variabile în secțiunea privată **Environment Variables / Secrets** a platformei unde rulează botul:
 
-## Versiuni Minecraft
-MC_VERSION=false cere Mineflayer să detecteze automat versiunea serverului. Compatibilitatea efectivă depinde de versiunea Mineflayer/minecraft-protocol instalată și de protocolul serverului; nu poate fi garantată pentru absolut toate versiunile.
+- `DISCORD_TOKEN` — tokenul NOU al botului Discord; nu îl publica în GitHub și nu îl trimite în chat.
+- `DISCORD_CLIENT_ID` — Application ID din Discord Developer Portal.
+- `DISCORD_GUILD_ID` — ID-ul serverului Discord.
+- `DISCORD_ADMIN_ID` — ID-ul contului care poate controla botul.
+- `DISCORD_CHANNEL_ID` — (opțional) canalul unde sunt permise comenzile.
+- `MC_HOST` — adresa serverului Minecraft.
+- `MC_PORT` — portul serverului Minecraft.
+- `MC_USERNAME` — numele botului în Minecraft.
+- `MC_AUTH=offline` — numai dacă serverul acceptă conturi offline/cracked.
+- `MC_VERSION=false` — cere detectarea automată a protocolului.
 
-## 24/7
-Botul rulează numai cât timp procesul Node.js este pornit. Pentru 24/7 trebuie găzduit pe un VPS sau pe o platformă care permite procese persistente și restart automat. GitHub Pages nu poate găzdui un bot care rămâne conectat la Minecraft.
+Valorile cunoscute pentru serverul actual sunt deja trecute în `.env.example`. Application ID și tokenul nou trebuie completate în setările private ale găzduirii.
+
+## Pornire
+Ai nevoie de Node.js 22 sau mai nou. În terminalul platformei rulează:
+
+```bash
+npm install
+npm start
+```
+
+Platforma trebuie să permită un proces Node.js persistent și restart automat. GitHub doar păstrează codul; GitHub Pages nu poate ține botul online 24/7.
+
+## Compatibilitate Minecraft
+Detectarea automată nu garantează suport pentru absolut toate versiunile Minecraft. Compatibilitatea depinde de versiunea Mineflayer și de protocolul serverului.
+
+## Siguranță
+Nu încărca niciodată tokenul Discord, parola Microsoft sau fișierul `.env` în repository. Dacă un token a fost trimis public sau într-un chat, resetează-l din Discord Developer Portal.
